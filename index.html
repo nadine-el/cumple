@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Página Divertida</title>
+<style>
+  /* ---------------------------- RESET ---------------------------- */
+  * { margin:0; padding:0; box-sizing:border-box; font-family: 'Poppins', sans-serif; }
+  body, html { width:100%; height:100%; overflow:hidden; }
+
+  /* ---------------------------- FONDOS ANIMADOS ---------------------------- */
+  body { background: linear-gradient(135deg, #fbc2eb, #a6c1ee, #fff9c4); 
+         background-size: 400% 400%; 
+         animation: gradientBG 20s ease infinite; 
+  }
+
+  @keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* ---------------------------- SECCIONES ---------------------------- */
+  .page {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0; left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .hidden { opacity:0; pointer-events:none; transform: scale(0.95); }
+
+  /* ---------------------------- TEXTO PRIMERA PÁGINA ---------------------------- */
+  #page1-text {
+    font-size: 2rem;
+    color: #fff;
+    text-align: center;
+    cursor: pointer;
+    animation: float 3s ease-in-out infinite, pulse 2s infinite, shine 3s infinite linear;
+    position: relative;
+    z-index: 10;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+  }
+
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  @keyframes shine {
+    0% { text-shadow: 0 0 5px #fff; }
+    50% { text-shadow: 0 0 20px #fff; }
+    100% { text-shadow: 0 0 5px #fff; }
+  }
+
+  /* ---------------------------- DECORACIONES ANIMADAS ---------------------------- */
+  .decor {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events:none;
+  }
+
+  /* Corazones y estrellas flotantes */
+  .heart, .star {
+    width: 20px;
+    height: 20px;
+    opacity: 0.7;
+    position: absolute;
+    animation: floatUp linear infinite;
+  }
+  .heart { background: #ffb6c1; clip-path: polygon(50% 0%, 61% 15%, 75% 15%, 85% 30%, 50% 100%, 15% 30%, 25% 15%, 39% 15%); }
+  .star { background: #fff; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(1); opacity:0; }
+    50% { opacity:0.8; }
+    100% { transform: translateY(-50px) scale(0.8); opacity:0; }
+  }
+
+  /* ---------------------------- SEGUNDA PÁGINA ---------------------------- */
+  #page2-text {
+    font-size: 2.2rem;
+    color: #fff;
+    text-align: center;
+    white-space: pre-wrap;
+    opacity:0;
+    animation: none;
+  }
+
+  .floating {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+
+  /* ---------------------------- CONFETTI ---------------------------- */
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #ffb6c1;
+    opacity: 0.8;
+    pointer-events:none;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-10px) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); }
+  }
+
+  /* ---------------------------- GLOBOS ---------------------------- */
+  .balloon {
+    width: 30px;
+    height: 40px;
+    border-radius: 50% 50% 50% 50%;
+    background-color: #ffb6c1;
+    position: absolute;
+    bottom: -50px;
+    animation: rise 10s linear infinite;
+  }
+
+  @keyframes rise {
+    0% { bottom: -50px; transform: translateX(0) rotate(0deg); }
+    50% { transform: translateX(30px) rotate(15deg); }
+    100% { bottom: 100%; transform: translateX(-30px) rotate(-15deg); }
+  }
+
+  /* ---------------------------- ANIMACIÓN DE ESCRITURA ---------------------------- */
+  @keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ---------------------------- PRIMERA PÁGINA ---------------------------- -->
+<div id="page1" class="page">
+  <div id="page1-text">Dale click aqui porfa mausy guapa haihai</div>
+</div>
+
+<!-- ---------------------------- SEGUNDA PÁGINA ---------------------------- -->
+<div id="page2" class="page hidden">
+  <div id="page2-text"></div>
+</div>
+ <img src="2ee2d583a299cbd6b05881361adc3351-removebg-preview.png" 
+       alt="foto celebración" 
+       style="width:200px; border-radius:30px; margin-bottom:20px;" 
+       class="floating">
+<img src="dd5f6a016a2121615c055ca66a729b7f-removebg-preview.png" 
+       alt="foto celebración" 
+       style="width:200px; border-radius:30px; margin-bottom:20px;" 
+       class="floating">
+  <!-- TEXTO -->
+  <div id="page2-text"></div>
+</div>
+
+<script>
+  const page1Text = document.getElementById('page1-text');
+  const page1 = document.getElementById('page1');
+  const page2 = document.getElementById('page2');
+  const page2Text = document.getElementById('page2-text');
+
+  // ---------------------------- FUNCIÓN DECORACIONES PRIMERA PÁGINA ----------------------------
+  function createDecorations() {
+    for(let i=0;i<30;i++){
+      let heart = document.createElement('div');
+      heart.className = 'heart decor';
+      heart.style.left = Math.random()*100 + 'vw';
+      heart.style.animationDuration = (5+Math.random()*5)+'s';
+      heart.style.animationDelay = Math.random()*5+'s';
+      document.body.appendChild(heart);
+
+      let star = document.createElement('div');
+      star.className = 'star decor';
+      star.style.left = Math.random()*100 + 'vw';
+      star.style.animationDuration = (5+Math.random()*5)+'s';
+      star.style.animationDelay = Math.random()*5+'s';
+      document.body.appendChild(star);
+    }
+  }
+
+  createDecorations();
+
+  // ---------------------------- CLICK A PRIMERA PÁGINA ----------------------------
+  page1Text.addEventListener('click', () => {
+    // TRANSICIÓN SUAVE
+    page1.classList.add('hidden');
+    page2.classList.remove('hidden');
+
+    // CONFETTI INICIAL
+    for(let i=0;i<100;i++){
+      createConfetti(Math.random()*window.innerWidth, Math.random()*window.innerHeight);
+    }
+
+    // TEXTO CON ESCRITURA
+    let message = "felicidades noa guapa coshita jake labubu mausy averaclase te amo";
+    let index = 0;
+    page2Text.style.opacity = 1;
+
+    function typeLetter() {
+      if(index < message.length){
+        page2Text.textContent += message[index];
+        index++;
+        setTimeout(typeLetter, 70);
+      } else {
+        page2Text.classList.add('floating');
+      }
+    }
+    typeLetter();
+
+    // GLOBOS
+    for(let i=0;i<10;i++){
+      let balloon = document.createElement('div');
+      balloon.className = 'balloon';
+      balloon.style.left = (i*10+5)+'vw';
+      balloon.style.backgroundColor = ['#ffb6c1','#a6c1ee','#fff9c4','#fbc2eb','#b3fffa'][i%5];
+      page2.appendChild(balloon);
+    }
+  });
+
+  // ---------------------------- CONFETTI ----------------------------
+  function createConfetti(x,y){
+    let c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = x + 'px';
+    c.style.top = y + 'px';
+    c.style.backgroundColor = ['#ffb6c1','#a6c1ee','#fff9c4','#fbc2eb','#b3fffa'][Math.floor(Math.random()*5)];
+    c.style.width = (5+Math.random()*10)+'px';
+    c.style.height = (5+Math.random()*10)+'px';
+    c.style.animationDuration = (3+Math.random()*5)+'s';
+    page2.appendChild(c);
+  }
+
+  // CONFETTI EXTRA AL HACER CLICK EN SEGUNDA PÁGINA
+  page2.addEventListener('click', e=>{
+    for(let i=0;i<30;i++){
+      createConfetti(e.clientX + Math.random()*50 - 25, e.clientY + Math.random()*50 - 25);
+    }
+  });
+
+</script>
+</body>
+</html>
